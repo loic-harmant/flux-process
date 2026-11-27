@@ -1,64 +1,64 @@
-# Traitement des flux de CO₂ et de CH₄
+# CO₂ and CH₄ Flux Processing
 
-Ce dépôt contient un script Python qui calcule des flux de CO₂ et de CH₄ à partir de mesures enregistrées dans un classeur Excel. Il regroupe ensuite les résultats par date et par type de culture — blé pérenne (`K`) et blé annuel (`C`) — puis trace leur évolution au cours de l’année 2025.
+This repository contains a Python script that calculates CO₂ and CH₄ fluxes from measurements stored in an Excel workbook. It then groups the results by date and crop type and creates plots of the mean fluxes.
 
-## Aperçu des résultats
+## Results overview
 
-### Évolution des flux de CO₂
+### CO₂ fluxes over time
 
-![Évolution des flux de CO₂ au cours du temps](images/Evolution%20of%20CO2%20fluxes%20over%20time.png)
+![CO₂ fluxes over time](images/Evolution%20of%20CO2%20fluxes%20over%20time.png)
 
-### Évolution des flux de CH₄
+### CH₄ fluxes over time
 
-![Évolution des flux de CH₄ au cours du temps](images/Evolution%20of%20CH4%20fluxes%20over%20time.png)
+![CH₄ fluxes over time](images/Evolution%20of%20CH4%20fluxes%20over%20time.png)
 
-### Classeur de calcul des flux
+### Flux calculation workbooks
 
-Les captures ci-dessous montrent les classeurs Excel utilisés comme source et comme destination des résultats.
+The screenshots below show the Excel workbooks used as the input and output files.
 
-![Capture du classeur Excel Calc Fluxes](images/Screenshot%20of%20Excel%20workbook_Calc%20Fluxes.jpg)
+![Screenshot of the Calc Fluxes Excel workbook](images/Screenshot%20of%20Excel%20workbook_Calc%20Fluxes.jpg)
 
-![Capture du classeur Excel Fluxes](images/Screenshot%20of%20Excel%20workbook_Fluxes.jpg)
+![Screenshot of the Fluxes Excel workbook](images/Screenshot%20of%20Excel%20workbook_Fluxes.jpg)
 
-## Fonctionnement
+## How it works
 
-Le script `Flux program.py` (`Flux program.py`) :
+The `Flux program.py` script:
 
-1. lit les feuilles du classeur de mesures `Fluxes.xlsx` ;
-2. sélectionne les relevés entre 60 et 120 secondes, puis ajuste une droite aux séries temporelles de CO₂ et de CH₄ lorsque la mesure à 121 secondes est atteinte ;
-3. calcule les flux à partir de la pente, du volume de la chambre et de sa surface, puis écrit les résultats dans la feuille `Calc fluxes` de `Calc Fluxes.xlsx` ;
-4. calcule les moyennes journalières par type de culture (`K` ou `C`) ;
-5. produit les graphiques des flux moyens de CO₂ et de CH₄.
+1. Reads the worksheets in the measurement workbook, `Fluxes.xlsx`.
+2. Selects measurements between 60 and 120 seconds, then fits a line to the CO₂ and CH₄ time series when the measurement at 121 seconds is reached.
+3. Calculates fluxes from the slope, chamber volume, and chamber area, then writes the results to the `Calc fluxes` worksheet in `Calc Fluxes.xlsx`.
+4. Calculates daily averages by crop type (`K` or `C`).
+5. Creates plots of the mean CO₂ and CH₄ fluxes.
 
-Les constantes utilisées dans le script sont : `R = 8.314`, `P = 101325`, `V = 0.005`, `A = 0.018` et `T = 287`. Les unités des flux affichés sont µmol·m⁻²·s⁻¹ pour le CO₂ et nmol·m⁻²·s⁻¹ pour le CH₄.
+The constants used in the script are `R = 8.314`, `P = 101325`, `V = 0.005`, `A = 0.018`, and `T = 287`. The displayed flux units are µmol·m⁻²·s⁻¹ for CO₂ and nmol·m⁻²·s⁻¹ for CH₄.
 
-## Prérequis
+## Requirements
 
 - Python 3
-- Les bibliothèques Python `openpyxl`, `numpy` et `matplotlib`
-- Les deux classeurs Excel d’entrée, placés dans le répertoire depuis lequel le script est lancé :
-  - `Fluxes.xlsx`, avec les feuilles de données ;
-  - `Calc Fluxes.xlsx`, contenant une feuille nommée `Calc fluxes`.
+- The Python libraries `openpyxl`, `numpy`, and `matplotlib`
+- The two input Excel workbooks, located in the directory from which the script is run:
+  - `Fluxes.xlsx`, containing the measurement worksheets
+  - `Calc Fluxes.xlsx`, containing a worksheet named `Calc fluxes`
 
-Les classeurs Excel ne sont pas inclus dans ce dépôt. Le script s’attend à trouver, à partir de la ligne 4 des feuilles de `Fluxes.xlsx`, le temps en secondes en colonne A, le repère de mesure en colonne B, le CO₂ brut en colonne C et le CH₄ brut en colonne D. Les repères doivent être renseignés dans un format compatible avec leur regroupement par date et par type (`K` ou `C`).
+The Excel workbooks are not included in this repository. In `Fluxes.xlsx`, the script expects the data to start on row 4, with time in seconds in column A, the measurement label in column B, CO₂ data in column C, and CH₄ data in column D.
 
-## Installation et exécution
+## Installation and usage
 
-Installez les dépendances :
+Install the dependencies:
 
 ```bash
 python -m pip install openpyxl numpy matplotlib
 ```
 
-Placez les deux classeurs requis dans le répertoire courant, puis lancez :
+Place the two required workbooks in the current directory, then run:
 
 ```bash
 python "Flux program.py"
 ```
 
-Le script met à jour `Calc Fluxes.xlsx` et enregistre deux graphiques dans le répertoire courant. Les images d’aperçu présentes dans `images/` sont des fichiers déjà fournis par le dépôt.
+The script updates `Calc Fluxes.xlsx` and saves two plots in the current directory. The preview images in `images/` are files already included in the repository.
 
-## Structure du dépôt
+## Repository structure
 
 ```text
 .
@@ -71,6 +71,6 @@ Le script met à jour `Calc Fluxes.xlsx` et enregistre deux graphiques dans le r
     └── Screenshot of Excel workbook_Fluxes.jpg
 ```
 
-## Licence
+## License
 
-Consultez le fichier [LICENSE](LICENSE) pour les informations relatives à la licence.
+See [LICENSE](LICENSE) for license information.
