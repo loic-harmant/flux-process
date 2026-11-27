@@ -22,20 +22,20 @@ The screenshots below show the Excel workbooks used as the input and output file
 
 ## How it works
 
-The `Flux program.py` script:
+The `flux_program.py` script:
 
 1. Reads the worksheets in the measurement workbook, `Fluxes.xlsx`.
 2. Selects measurements between 60 and 120 seconds, then fits a line to the CO₂ and CH₄ time series when the measurement at 121 seconds is reached.
-3. Calculates fluxes from the slope, chamber volume, and chamber area, then writes the results to the `Calc fluxes` worksheet in `Calc Fluxes.xlsx`.
-4. Calculates daily averages by crop type (`K` or `C`).
+3. Calculates fluxes from the slope, chamber volume and chamber area, then writes the results to the `Calc fluxes` worksheet in `Calc Fluxes.xlsx`.
+4. Calculates daily averages by crop type: perennial wheat (labelled `K`) and annual wheat (labelled `C`).
 5. Creates plots of the mean CO₂ and CH₄ fluxes.
 
-The constants used in the script are `R = 8.314`, `P = 101325`, `V = 0.005`, `A = 0.018`, and `T = 287`. The displayed flux units are µmol·m⁻²·s⁻¹ for CO₂ and nmol·m⁻²·s⁻¹ for CH₄.
+The physical constants (gas constant, pressure, chamber volume and area, temperature) are defined and documented at the top of the script. The displayed flux units are µmol·m⁻²·s⁻¹ for CO₂ and nmol·m⁻²·s⁻¹ for CH₄.
 
 ## Requirements
 
 - Python 3
-- The Python libraries `openpyxl`, `numpy`, and `matplotlib`
+- The Python libraries listed in `requirements.txt` (`openpyxl`, `numpy`, `matplotlib`)
 - The two input Excel workbooks, located in the directory from which the script is run:
   - `Fluxes.xlsx`, containing the measurement worksheets
   - `Calc Fluxes.xlsx`, containing a worksheet named `Calc fluxes`
@@ -47,13 +47,13 @@ The Excel workbooks are not included in this repository. In `Fluxes.xlsx`, the s
 Install the dependencies:
 
 ```bash
-python -m pip install openpyxl numpy matplotlib
+python -m pip install -r requirements.txt
 ```
 
 Place the two required workbooks in the current directory, then run:
 
 ```bash
-python "Flux program.py"
+python flux_program.py
 ```
 
 The script updates `Calc Fluxes.xlsx` and saves two plots in the current directory. The preview images in `images/` are files already included in the repository.
@@ -62,7 +62,8 @@ The script updates `Calc Fluxes.xlsx` and saves two plots in the current directo
 
 ```text
 .
-├── Flux program.py
+├── flux_program.py
+├── requirements.txt
 ├── README.md
 └── images/
     ├── Evolution of CO2 fluxes over time.png
