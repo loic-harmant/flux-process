@@ -4,6 +4,8 @@ This repository contains a Python script that calculates CO₂ and CH₄ fluxes 
 
 ## Results overview
 
+**The fragment of data used to obtain those graphs is the property of Lund University.**
+
 ### CO₂ fluxes over time
 
 ![CO₂ fluxes over time](images/Evolution%20of%20CO2%20fluxes%20over%20time.png)
