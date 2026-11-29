@@ -16,9 +16,9 @@ This repository contains a Python script that calculates CO₂ and CH₄ fluxes 
 
 The screenshots below show the Excel workbooks used as the input and output files.
 
-![Screenshot of the Calc Fluxes Excel workbook](images/Screenshot%20of%20Excel%20workbook_Calc%20Fluxes.jpg)
-
 ![Screenshot of the Fluxes Excel workbook](images/Screenshot%20of%20Excel%20workbook_Fluxes.jpg)
+
+![Screenshot of the Calc Fluxes Excel workbook](images/Screenshot%20of%20Excel%20workbook_Calc%20Fluxes.jpg)
 
 ## How it works
 
