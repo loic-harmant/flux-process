@@ -4,8 +4,6 @@ This repository contains a Python script that calculates CO₂ and CH₄ fluxes 
 
 ## Results overview
 
-**The fragment of data used to obtain those graphs is the property of Lund University.**
-
 ### CO₂ fluxes over time
 
 <img src="images/Evolution%20of%20CO2%20fluxes%20over%20time.png"
@@ -77,6 +75,13 @@ The script updates `Calc Fluxes.xlsx` and saves two plots in the current directo
     ├── Screenshot of Excel workbook_Calc Fluxes.jpg
     └── Screenshot of Excel workbook_Fluxes.jpg
 ```
+## Data notice
+
+The figures shown in this README were generated from measurement data provided by 
+Lund University (Department of Physical Geography and Ecosystem Science) during my 
+research technician internship (April–June 2025). The underlying raw data are **not** 
+included in this repository and remain the property of Lund University. They may not 
+be reused or redistributed without the University's prior permission.
 
 ## License
 
