@@ -8,11 +8,15 @@ This repository contains a Python script that calculates CO₂ and CH₄ fluxes 
 
 ### CO₂ fluxes over time
 
-![CO₂ fluxes over time](images/Evolution%20of%20CO2%20fluxes%20over%20time.png)
+<img src="images/Evolution%20of%20CO2%20fluxes%20over%20time.png"
+     alt="CO₂ fluxes over time"
+     width="600">
 
 ### CH₄ fluxes over time
 
-![CH₄ fluxes over time](images/Evolution%20of%20CH4%20fluxes%20over%20time.png)
+<img src="images/Evolution%20of%20CH4%20fluxes%20over%20time.png"
+     alt="CH₄ fluxes over time"
+     width="600">
 
 ### Flux calculation workbooks
 
