@@ -78,7 +78,7 @@ The script updates `Calc Fluxes.xlsx` and saves two plots in the current directo
 ## Data notice
 
 The figures shown in this README were generated from measurement data provided by 
-Lund University (Department of Physical Geography and Ecosystem Science) during my 
+Lund University (Department of Earth and Environmental Sciences) during my 
 research technician internship (April–June 2025). The underlying raw data are **not** 
 included in this repository and remain the property of Lund University. They may not 
 be reused or redistributed without the University's prior permission.
